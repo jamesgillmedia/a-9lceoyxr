@@ -14,6 +14,7 @@
   <canvas id="cv"></canvas>
 </div>
 
+<div class="chrome" id="chrome">
 <header class="top">
   <h1 class="brand">hollyburn&nbsp;archive</h1>
   <p class="count" id="count"></p>
@@ -28,6 +29,21 @@
   </nav>
   <button type="button" class="filmsbtn" id="filmsbtn" aria-expanded="false">pages</button>
 </header>
+<div class="filters" id="filters">
+  <div class="filter-row">
+    <details class="cabin-dd" id="cabinwrap">
+      <summary id="cabinsum">Cabins</summary>
+      <div class="cabin-panel" id="cabinpanel">
+        <input type="search" id="cabinfind" placeholder="Find a cabin" autocomplete="off" aria-label="Find a cabin">
+        <ol id="cabinlist"></ol>
+      </div>
+    </details>
+    <input type="search" id="q" placeholder="Keywords, titles, places" autocomplete="off" aria-label="Keyword search">
+    <button type="button" id="clearf" class="q">clear</button>
+  </div>
+  <div class="chips" id="chips" role="list" aria-label="Suggested filters"></div>
+</div>
+</div>
 
 <aside class="films" id="films" hidden>
   <ol id="filmlist"></ol>
