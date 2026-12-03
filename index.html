@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0a0b0d">
 <title>Hollyburn Heritage Society</title>
 <link rel="preload" href="data/index.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/archive.css?v=6">
+<link rel="stylesheet" href="css/archive.css?v=7">
 </head>
 <body>
 <div id="vp" aria-label="Hollyburn archive of site images. Drag to move, pinch or scroll to zoom, tap a box to lift it out.">
@@ -19,8 +19,8 @@
   <h1 class="brand">hollyburn&nbsp;heritage&nbsp;society</h1>
   <p class="count" id="count"></p>
   <nav class="modes" aria-label="Order">
-    <button type="button" data-mode="film" aria-pressed="true">by page</button>
-    <button type="button" data-mode="all" aria-pressed="false">continuous</button>
+    <button type="button" data-mode="film" aria-pressed="false">by page</button>
+    <button type="button" data-mode="all" aria-pressed="true">continuous</button>
   </nav>
   <nav class="modes boxsw" aria-label="Boxes">
     <button type="button" data-boxes="boxes" aria-pressed="true">boxes</button>
@@ -40,7 +40,6 @@
     </details>
     <input type="search" id="q" placeholder="Keywords, titles, places" autocomplete="off" aria-label="Keyword search">
     <button type="button" id="clearf" class="q">clear</button>
-    <button type="button" id="sugtog" class="q" aria-pressed="false" title="Include OCR-suggested tags (unconfirmed) in filters">+ suggested</button>
     <button type="button" id="subbtn" class="q" hidden>submit <span id="subn">0</span></button>
     <button type="button" id="aboutbtn" class="q" aria-label="Contributing">?</button>
   </div>
@@ -98,12 +97,11 @@
   <div class="sheet-in">
     <h2>Help name the cabins</h2>
     <p>Open any picture, tap <b>add cabin / tag</b>, and choose a cabin or type what you know. It shows for you straight away as <i>yours, pending</i>. Press <b>submit</b> when you are ready; an editor checks each one and adds it with your name and the date.</p>
-    <p><b>Suggested</b> tags are machine reads of text in the photos. They are not confirmed; use <b>+ suggested</b> to include them in filters.</p>
     <p class="m">Details: CONTRIBUTING.md</p>
     <p class="row"><button type="button" class="q" id="aboutclose">close</button></p>
   </div>
 </div>
 
-<script src="js/archive.js?v=6"></script>
+<script src="js/archive.js?v=7"></script>
 </body>
 </html>
