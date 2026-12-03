@@ -721,7 +721,8 @@ function buildChips() {
     b.appendChild(label);
     const n = document.createElement('span'); n.className = 'n'; n.textContent = String(ch.count);
     b.appendChild(n);
-    b.onclick = () => {
+    const applyChip = ev => {
+      if (ev) ev.preventDefault();
       const cab = ch.cabin || '';
       const q = ch.q || '';
       const on = (cab ? cabinFilter === cab : true) && (q ? qFilter.toLowerCase() === q.toLowerCase() : true)
@@ -732,6 +733,7 @@ function buildChips() {
         setFilters(cab || cabinFilter, q || (cab ? qFilter : q) || q);
       }
     };
+    b.addEventListener('click', applyChip);
     row.appendChild(b);
   });
 }
@@ -747,8 +749,12 @@ fetch('data/index.json').then(r => r.json()).then(d => {
   const qi = $('q');
   if (qi) {
     let t = 0;
-    qi.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => setFilters(cabinFilter, qi.value), 160); });
-    qi.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(t); setFilters(cabinFilter, qi.value); } });
+    const runQ = () => { clearTimeout(t); setFilters(cabinFilter, qi.value); };
+    qi.addEventListener('input', () => { clearTimeout(t); t = setTimeout(runQ, 160); });
+    qi.addEventListener('change', runQ);
+    // iOS/Safari "Search" key on type=search fires a search event; Enter is unreliable there
+    qi.addEventListener('search', ev => { ev.preventDefault(); runQ(); });
+    qi.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runQ(); } });
   }
   const clr = $('clearf');
   if (clr) clr.onclick = () => { const find = $('cabinfind'); if (find) find.value = ''; setFilters('', ''); };

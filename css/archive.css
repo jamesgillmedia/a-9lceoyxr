@@ -11,14 +11,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hi
   overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;
   font:300 13px/1.4 Poppins,system-ui,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-#vp{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:crosshair;
+#vp{position:fixed;inset:0;z-index:0;overflow:hidden;touch-action:none;cursor:crosshair;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg)}
 #vp.drag{cursor:grabbing}
 #cv{display:block;width:100%;height:100%}
 
-.chrome{position:fixed;top:0;left:0;right:0;z-index:20;
+.chrome{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;
   padding-bottom:4px;
   background:linear-gradient(180deg,rgba(10,11,13,.98) 78%,rgba(10,11,13,.92) 92%,rgba(10,11,13,0))}
+.chrome .top,.chrome .filters,.chrome summary,.chrome button,.chrome input,.chrome .cabin-panel{pointer-events:auto}
 .top{position:relative;display:flex;align-items:center;gap:14px;
   padding:calc(.55rem + env(safe-area-inset-top)) max(.85rem,env(safe-area-inset-right)) .45rem max(.85rem,env(safe-area-inset-left))}
 .brand{margin:0;font:400 14px/1 "Julius Sans One",sans-serif;letter-spacing:.2em;text-transform:lowercase;
