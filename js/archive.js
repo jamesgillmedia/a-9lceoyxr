@@ -10,7 +10,7 @@ const CW = 160, CH = 90, GX = 12, GY = 12, HEAD = 62, FGAP = 30, PAD = 24;
 const MONO = 'ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace';
 const RED = '229,55,44';
 let D, F = [], films = [], mode = 'film', hi = null;  // hi = highlighted film index
-let allF = [], allFilms = [], cabinMap = {}, kwMap = {};
+let allF = [], allFilms = [], cabinMap = {}, kwMap = {}, visMap = {};
 let cabinFilter = '', qFilter = '';
 let L = null;            // layout
 let vw = 0, vh = 0, dpr = 1, TOP = 46;
@@ -554,6 +554,7 @@ function hay(x) {
   const bits = [x.title, x.alt, x.page, x.file, x.tc, x.id];
   (x.c || []).forEach(id => { const c = cabinMap[id]; bits.push(id); if (c) bits.push(c.label); });
   (x.k || []).forEach(id => { const k = kwMap[id]; bits.push(id); if (k) bits.push(k.label); });
+  (x.v || []).forEach(id => { const v = visMap[id]; bits.push(id); if (v) bits.push(v.label); });
   const film = allFilms[x.f0];
   if (film) {
     bits.push(film.meta, film.slug);
@@ -744,6 +745,7 @@ fetch('data/index.json').then(r => r.json()).then(d => {
   allFilms.forEach((f, k) => f.frames.forEach((x, j) => { x.f0 = k; x.j = j; allF.push(x); }));
   cabinMap = Object.fromEntries((d.cabins || []).map(c => [c.id, c]));
   kwMap = Object.fromEntries((d.keywords || []).map(k => [k.id, k]));
+  visMap = Object.fromEntries((d.visual || []).map(k => [k.id, k]));
   buildCabinList();
   buildChips();
   const qi = $('q');
