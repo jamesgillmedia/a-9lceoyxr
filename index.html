@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0a0b0d">
 <title>Hollyburn archive</title>
 <link rel="preload" href="data/index.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/archive.css?v=4">
+<link rel="stylesheet" href="css/archive.css?v=5">
 </head>
 <body>
 <div id="vp" aria-label="Hollyburn archive of site images. Drag to move, pinch or scroll to zoom, tap a box to lift it out.">
@@ -40,6 +40,9 @@
     </details>
     <input type="search" id="q" placeholder="Keywords, titles, places" autocomplete="off" aria-label="Keyword search">
     <button type="button" id="clearf" class="q">clear</button>
+    <button type="button" id="sugtog" class="q" aria-pressed="false" title="Include OCR-suggested tags (unconfirmed) in filters">+ suggested</button>
+    <button type="button" id="subbtn" class="q" hidden>submit <span id="subn">0</span></button>
+    <button type="button" id="aboutbtn" class="q" aria-label="Contributing">?</button>
   </div>
   <div class="chips" id="chips" role="list" aria-label="Suggested filters"></div>
 </div>
@@ -63,13 +66,44 @@
       <span class="lt-num" id="ltnum"></span>
       <span class="lt-title"><button type="button" id="lttitle" title="Highlight this film's boxes"></button></span>
       <span class="lt-tc" id="lttc"></span>
+      <span class="lt-tags" id="lttags"></span>
     </figcaption>
   </figure>
   <button type="button" class="lt-nav prev" id="ltprev" aria-label="Previous frame">&#8249;</button>
   <button type="button" class="lt-nav next" id="ltnext" aria-label="Next frame">&#8250;</button>
   <button type="button" class="lt-x" id="ltx" aria-label="Back to the index">&#215;</button>
+  <button type="button" class="lt-add" id="ltadd">add cabin / tag</button>
+  <form class="addp" id="addp" hidden autocomplete="off">
+    <h2>Add a cabin or tag</h2>
+    <p class="m" id="addfor"></p>
+    <label>Cabin <select id="addcabin"><option value="">— pick from the list —</option></select></label>
+    <label>…or your own words <input id="addtag" type="text" maxlength="80" placeholder="e.g. Sigge's cabin, ski jump"></label>
+    <label>Note (optional) <input id="addnote" type="text" maxlength="300" placeholder="how you know, who is pictured"></label>
+    <label>Your name (optional) <input id="addby" type="text" maxlength="60" placeholder="credit"></label>
+    <p class="row"><button type="submit" class="q">save in this browser</button><button type="button" class="q" id="addx">cancel</button></p>
+    <p class="m">Saved here only, marked “yours, pending”, until you press submit.</p>
+  </form>
 </div>
 
-<script src="js/archive.js?v=4"></script>
+<div class="sheet" id="subsheet" hidden role="dialog" aria-modal="true" aria-label="Submit additions">
+  <div class="sheet-in">
+    <h2>Submit your additions</h2>
+    <p>These go to the archive’s editor as a GitHub issue (you need a free GitHub account), or by email. Nothing is sent until you press a button there, and an editor approves each one before it is added.</p>
+    <textarea id="subjson" readonly rows="8" aria-label="Your additions as JSON"></textarea>
+    <p class="row"><a class="q" id="subgh" target="_blank" rel="noopener">open GitHub issue</a><a class="q" id="submail">email instead</a><button type="button" class="q" id="subcopy">copy JSON</button><button type="button" class="q" id="subclose">close</button></p>
+    <p class="m" id="submsg"></p>
+  </div>
+</div>
+<div class="sheet" id="aboutsheet" hidden role="dialog" aria-modal="true" aria-label="Contributing">
+  <div class="sheet-in">
+    <h2>Help name the cabins</h2>
+    <p>Open any picture, tap <b>add cabin / tag</b>, and choose a cabin or type what you know. It shows for you straight away as <i>yours, pending</i>. Press <b>submit</b> when you are ready; an editor checks each one and adds it with your name and the date.</p>
+    <p><b>Suggested</b> tags are machine reads of text in the photos. They are not confirmed; use <b>+ suggested</b> to include them in filters.</p>
+    <p class="m">Details: CONTRIBUTING.md</p>
+    <p class="row"><button type="button" class="q" id="aboutclose">close</button></p>
+  </div>
+</div>
+
+<script src="js/archive.js?v=5"></script>
 </body>
 </html>

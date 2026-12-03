@@ -11,11 +11,16 @@ const MONO = 'ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"DejaVu San
 const RED = '229,55,44';
 let D, F = [], films = [], mode = 'film', hi = null;  // hi = highlighted film index
 let allF = [], allFilms = [], cabinMap = {}, kwMap = {}, visMap = {};
-let cabinFilter = '', qFilter = '';
+let cabinFilter = '', qFilter = '', sugOn = false;
+const REPO = 'jamesgillmedia/a-9lceoyxr', SUBMIT_MAIL = '';   // SUBMIT_MAIL: set to an address to prefill the mailto "To"
+const ADDK = 'hollyburn-archive-adds';
+let adds = [], userIdx = new Map(), sugDet = null, sugLoading = null, credits = {};
+try { adds = JSON.parse(localStorage.getItem(ADDK) || '[]').filter(a => a && a.frame); } catch (e) { adds = []; }
 let L = null;            // layout
 let vw = 0, vh = 0, dpr = 1, TOP = 46;
 let s = 1, ox = 0, oy = 0;   // screen = (world - o) * s
 let dirty = true, cur = -1;  // cur = lifted frame index
+let multiTouch = false, ltZoom = { scale: 1, x: 0, y: 0 }, ltGest = null;
 // box chrome: 'boxes' (full red outlines + tags), 'dim' (~28% outlines/tags, no red fill), 'hide' (none)
 const BOXK = 'archive-index-boxes', BOXV = ['boxes', 'dim', 'hide'];
 let bx = 'boxes';
@@ -163,7 +168,9 @@ function draw() {
     let drawn = false;
     if (tier >= 1) {
       const slug = f.slug, id = x.id;
-      let im = img('media/l/' + slug + '/' + id + '.webp');
+      let im = img((tier === 2 ? 'media/l/' : 'media/l/') + slug + '/' + id + '.webp');
+      if (!im) im = img('media/l/' + slug + '/' + id + '.webp'); // deploy-trimmed: s falls back to l
+      if (!im && tier === 2) im = img('media/l/' + slug + '/' + id + '.webp');
       if (im) { drawContain(im, 0, 0, im.naturalWidth, im.naturalHeight, sx, sy, bw, bh); drawn = true; }
     }
     if (!drawn) {
@@ -325,20 +332,51 @@ vp.addEventListener('wheel', e => {
   zoomAt(Math.exp(-e.deltaY * k * (e.ctrlKey ? .01 : .0018)), e.clientX, e.clientY);
 }, { passive: false });
 vp.addEventListener('dblclick', e => e.preventDefault());
-['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
+function onSafariGesture(e) {
+  e.preventDefault();
+  const lift = document.getElementById('lt');
+  if (!lift || lift.hidden || cur < 0) return;
+  if (e.type === 'gesturestart') {
+    sw = null;
+    multiTouch = true;
+    ltGest = { scale0: ltZoom.scale, x0: ltZoom.x, y0: ltZoom.y };
+  } else if (e.type === 'gesturechange' && ltGest) {
+    let scale = Math.max(1, Math.min(6, ltGest.scale0 * (e.scale || 1)));
+    ltZoom = scale <= 1.02 ? { scale: 1, x: 0, y: 0 } : { scale, x: ltGest.x0, y: ltGest.y0 };
+    applyLtZoom();
+  } else if (e.type === 'gestureend') {
+    ltGest = null;
+    if (ltZoom.scale <= 1.02) { ltZoom = { scale: 1, x: 0, y: 0 }; applyLtZoom(); }
+  }
+}
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, onSafariGesture, { passive: false }));
 
 /* ---------- lifted frame ---------- */
 const lt = $('lt'), fig = $('ltfig'), lo = $('ltlo'), hiImg = $('lthi');
 let pushed = false, liftRect = null;
+function visPort() {
+  const vv = window.visualViewport;
+  if (vv && vv.height) return { w: vv.width, h: vv.height, x: vv.offsetLeft || 0, y: vv.offsetTop || 0 };
+  return { w: innerWidth, h: innerHeight, x: 0, y: 0 };
+}
 function liftTarget(g) {
-  const x = F[g]; const ar = x.w / x.h;
-  const narrow = vw < 560;
-  const aw = vw - (narrow ? 24 : 150), ah = vh - (narrow ? 190 : 170);
+  const x = F[g]; const ar = (x.w && x.h) ? x.w / x.h : 16 / 9;
+  const vp = visPort();
+  const narrow = vp.w < 560;
+  const chrome = $('chrome');
+  const cr = chrome ? chrome.getBoundingClientRect() : { bottom: TOP || 46 };
+  const sab = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0;
+  const tagH = 24, capH = narrow ? 112 : 88, navH = narrow ? 56 : 0;
+  const side = narrow ? 16 : 72;
+  const top = Math.max(cr.bottom, vp.y) + 8 + tagH;
+  const bottomReserve = capH + navH + Math.max(sab, 8) + 8;
+  const aw = Math.max(80, vp.w - side * 2);
+  const ah = Math.max(80, (vp.y + vp.h) - top - bottomReserve);
   const bw = CW * s;
-  let w = Math.max(3 * bw, Math.min(aw, narrow ? aw : 900));   // at least ~3x the box
+  let w = Math.max(3 * bw, Math.min(aw, narrow ? aw : 900));
   w = Math.min(w, aw, 1280);
   let h = w / ar; if (h > ah) { h = ah; w = h * ar; }
-  return { w, h, x: (vw - w) / 2, y: Math.max(TOP + 26, (vh - h) / 2 - (narrow ? 30 : 16)) };
+  return { w, h, x: vp.x + side + (aw - w) / 2, y: top + Math.max(0, (ah - h) / 2) };
 }
 function placeLift(animate) {
   const t = liftTarget(cur); liftRect = t;
@@ -357,7 +395,7 @@ function placeLift(animate) {
 }
 function fillLift() {
   const x = F[cur], f = films[x.f], n = pad4(x.n);
-  const lsrc = 'media/l/' + f.slug + '/' + x.id + '.webp', hsrc = lsrc;
+  const lsrc = 'media/l/' + f.slug + '/' + x.id + '.webp', hsrc = 'media/l/' + f.slug + '/' + x.id + '.webp';
   lo.onerror = () => { if (lo.dataset.fb !== '1') { lo.dataset.fb = '1'; lo.src = hsrc; } };
   lo.removeAttribute('data-fb');
   lo.src = lsrc; hiImg.classList.remove('on'); hiImg.onload = () => hiImg.classList.add('on'); hiImg.src = hsrc;
@@ -369,6 +407,8 @@ function fillLift() {
   $('lttc').textContent = 'frame ' + x.i + ' of ' + f.frames.length + ' · ' + x.tc;
   fig.setAttribute('aria-label', 'Frame ' + n + ', ' + f.title + ', ' + x.tc);
   preloadNeighbours(cur);
+  renderTags();
+  resetLtZoom();
 }
 function preloadNeighbours(g) {
   // Safelight archive open-frame: keep nearby media/l ready for scrub
@@ -397,7 +437,8 @@ function step(d) {
 }
 function closeLift(fromPop) {
   if (cur < 0) return;
-  const g = cur; cur = -1; lt.hidden = true; dirty = true;
+  const g = cur; cur = -1; lt.hidden = true; dirty = true; $('addp').hidden = true;
+  resetLtZoom();
   const sx = wxS(g), sy = wyS(g);
   if (sx < 0 || sy < TOP || sx + CW * s > vw || sy + CH * s > vh) focusOn(g, false);
   if (!fromPop) { if (pushed) { pushed = false; history.back(); } else history.replaceState(null, '', location.pathname + location.search + hashFor(0)); }
@@ -410,15 +451,40 @@ $('lttitle').onclick = () => { setHi(hi === F[cur].f ? null : F[cur].f); $('ltti
    (open-frame drag: the reel player's feel — one frame every 12 px after a 10 px
    horizontal start). Scrubs the current filtered set, in page/gallery order.
    Wheel steps nearby frames on desktop; arrows already call step(). */
-let sw = null, wheelAcc = 0;
+let sw = null, wheelAcc = 0, ltPtrs = new Map();
+function applyLtZoom() {
+  const box = $('ltbox'); if (!box) return;
+  box.style.transformOrigin = 'center center';
+  box.style.transform = (ltZoom.scale === 1 && !ltZoom.x && !ltZoom.y)
+    ? '' : `translate(${ltZoom.x}px,${ltZoom.y}px) scale(${ltZoom.scale})`;
+}
+function resetLtZoom() {
+  ltZoom = { scale: 1, x: 0, y: 0 }; ltGest = null; applyLtZoom();
+}
+fig.addEventListener('touchstart', e => {
+  if (e.touches.length > 1) { multiTouch = true; sw = null; e.preventDefault(); }
+}, { passive: false });
+fig.addEventListener('touchmove', e => {
+  if (e.touches.length > 1 || multiTouch) { sw = null; e.preventDefault(); }
+}, { passive: false });
+fig.addEventListener('touchend', e => { if (e.touches.length === 0) multiTouch = false; });
+fig.addEventListener('touchcancel', e => { if (e.touches.length === 0) multiTouch = false; });
 fig.addEventListener('pointerdown', e => {
   if (e.button && e.button !== 0) return;
-  sw = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId, g0: cur, scrub: false };
+  ltPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ltPtrs.size > 1 || multiTouch) { sw = null; return; }
+  sw = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId, g0: cur, scrub: false, pan: ltZoom.scale > 1.02 };
   try { fig.setPointerCapture(e.pointerId); } catch (err) {}
 });
 fig.addEventListener('pointermove', e => {
+  if (ltPtrs.has(e.pointerId)) ltPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ltPtrs.size > 1 || multiTouch) { sw = null; return; }
   if (!sw || sw.id !== e.pointerId || cur < 0) return;
   const tx = e.clientX - sw.x0, ty = e.clientY - sw.y0;
+  if (sw.pan || ltZoom.scale > 1.02) {
+    ltZoom.x += e.clientX - sw.x; ltZoom.y += e.clientY - sw.y;
+    sw.x = e.clientX; sw.y = e.clientY; applyLtZoom(); return;
+  }
   // drag across: scrub, a frame every 12 px (the reel player's feel)
   if (!sw.scrub && Math.abs(tx) > 10 && Math.abs(tx) > Math.abs(ty)) { sw.scrub = true; fig.classList.remove('anim'); }
   if (sw.scrub) {
@@ -427,16 +493,17 @@ fig.addEventListener('pointermove', e => {
   }
 });
 function endScrub(e) {
+  ltPtrs.delete(e.pointerId);
   if (!sw || sw.id !== e.pointerId) return;
-  const dx = e.clientX - sw.x0, dy = e.clientY - sw.y0, was = sw.scrub; sw = null;
-  if (was) return;
+  const dx = e.clientX - sw.x0, dy = e.clientY - sw.y0, was = sw.scrub, pan = sw.pan; sw = null;
+  if (was || pan || multiTouch || ltZoom.scale > 1.02) return;
   if (dy > 70 && Math.abs(dy) > Math.abs(dx) * 1.3) closeLift();
 }
 fig.addEventListener('pointerup', endScrub);
 fig.addEventListener('pointercancel', endScrub);
 fig.style.touchAction = 'none';
 lt.addEventListener('wheel', e => {
-  if (lt.hidden || cur < 0) return;
+  if (lt.hidden || cur < 0 || e.target.closest('.addp')) return;
   e.preventDefault();
   const d = e.deltaY !== 0 ? e.deltaY : e.deltaX;
   if (!d) return;
@@ -497,12 +564,15 @@ function buildList() {
 $('fit').onclick = () => { glide = null; fit(true); };
 
 addEventListener('keydown', e => {
+  const typing = e.target.closest && e.target.closest('input, textarea, select');
   if (e.key === 'Escape') {
+    if (closeSheets()) return;
     const cw = $('cabinwrap');
     if (cw && cw.open) { cw.open = false; return; }
     if (cur >= 0) closeLift(); else if (!fl.hidden) { fl.hidden = true; fb.setAttribute('aria-expanded', 'false'); } else if (hi !== null) setHi(null); else if (cabinFilter || qFilter) { setFilters('', ''); }
     return;
   }
+  if (typing) return;
   if (cur >= 0) {
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
@@ -555,6 +625,8 @@ function hay(x) {
   (x.c || []).forEach(id => { const c = cabinMap[id]; bits.push(id); if (c) bits.push(c.label); });
   (x.k || []).forEach(id => { const k = kwMap[id]; bits.push(id); if (k) bits.push(k.label); });
   (x.v || []).forEach(id => { const v = visMap[id]; bits.push(id); if (v) bits.push(v.label); });
+  const u = userIdx.get(x.id); if (u) bits.push(...u.labels);
+  if (sugOn) (x.s || []).forEach(t => bits.push(sugLabel(t)));
   const film = allFilms[x.f0];
   if (film) {
     bits.push(film.meta, film.slug);
@@ -567,17 +639,24 @@ function normQ(s) {
   return String(s || '').toLowerCase().replace(/[-–—_/]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function match(x) {
-  if (cabinFilter && !(x.c || []).includes(cabinFilter)) return false;
+  if (cabinFilter && !(x.c || []).includes(cabinFilter)
+      && !(userIdx.get(x.id) || { cabins: new Set() }).cabins.has(cabinFilter)
+      && !(sugOn && (x.s || []).includes('c:' + cabinFilter))) return false;
   if (!qFilter) return true;
   const h = normQ(hay(x)), q = normQ(qFilter);
   if (!q) return true;
   // phrase match (chip labels, "First Lake", "Ski jump") so short tokens like "ski" do not hit "skiing"
   return h.includes(q);
 }
+function sugLabel(t) {
+  const [k, id] = t.split(':');
+  return k === 'c' ? ((cabinMap[id] || {}).label || id) : ((kwMap[id] || {}).label || id);
+}
 function filterQS() {
   const p = new URLSearchParams();
   if (cabinFilter) p.set('cabin', cabinFilter);
   if (qFilter) p.set('q', qFilter);
+  if (sugOn) p.set('sug', '1');
   const s = p.toString();
   return s ? '?' + s : '';
 }
@@ -589,6 +668,7 @@ function readQuery() {
   const p = new URLSearchParams(location.search);
   cabinFilter = p.get('cabin') || '';
   qFilter = p.get('q') || '';
+  sugOn = p.get('sug') === '1';
   const qi = $('q'); if (qi && qi.value !== qFilter) qi.value = qFilter;
 }
 function setFilters(cabin, q, fromURL) {
@@ -657,6 +737,7 @@ function updateFilterUI() {
   }
   const clr = $('clearf');
   if (clr) clr.disabled = !(cabinFilter || qFilter);
+  $('sugtog').setAttribute('aria-pressed', String(sugOn));
   document.querySelectorAll('#cabinlist button').forEach(b => {
     b.setAttribute('aria-pressed', String((b.dataset.id || '') === cabinFilter));
   });
@@ -722,8 +803,7 @@ function buildChips() {
     b.appendChild(label);
     const n = document.createElement('span'); n.className = 'n'; n.textContent = String(ch.count);
     b.appendChild(n);
-    const applyChip = ev => {
-      if (ev) ev.preventDefault();
+    b.onclick = () => {
       const cab = ch.cabin || '';
       const q = ch.q || '';
       const on = (cab ? cabinFilter === cab : true) && (q ? qFilter.toLowerCase() === q.toLowerCase() : true)
@@ -734,10 +814,143 @@ function buildChips() {
         setFilters(cab || cabinFilter, q || (cab ? qFilter : q) || q);
       }
     };
-    b.addEventListener('click', applyChip);
     row.appendChild(b);
   });
 }
+
+/* ---------- tags in the lifted view: confirmed · suggested (OCR) · yours, pending ---------- */
+function ensureSug() {
+  if (sugDet) return Promise.resolve(sugDet);
+  return sugLoading || (sugLoading = fetch('data/suggested.json').then(r => r.json()).then(j => (sugDet = j.items || {})).catch(() => (sugDet = {})));
+}
+fetch('data/additions.json').then(r => r.ok ? r.json() : null).then(j => {
+  if (j) j.additions.forEach(a => { (credits[a.frame] = credits[a.frame] || []).push(a); });
+}).catch(() => {});
+function rebuildUserIdx() {
+  userIdx = new Map();
+  adds.forEach(a => {
+    const u = userIdx.get(a.frame) || { cabins: new Set(), labels: [] };
+    if (a.cabin) u.cabins.add(a.cabin);
+    if (a.label) u.labels.push(a.label);
+    userIdx.set(a.frame, u);
+  });
+  const pend = adds.filter(a => a.status !== 'sent').length;
+  const b = $('subbtn'); b.hidden = !pend; $('subn').textContent = String(pend);
+}
+function saveAdds() { try { localStorage.setItem(ADDK, JSON.stringify(adds)); } catch (e) {} rebuildUserIdx(); }
+function tg(cls, text, meta) {
+  const el = document.createElement('span'); el.className = 'tg ' + cls;
+  el.appendChild(document.createTextNode(text));
+  if (meta) { const m = document.createElement('span'); m.className = 'm'; m.textContent = meta; el.appendChild(m); }
+  return el;
+}
+function showSbox(box) {
+  document.querySelectorAll('.lt-sbox').forEach(n => n.remove());
+  if (!box) return;
+  const d = document.createElement('div'); d.className = 'lt-sbox';
+  d.style.cssText = 'left:' + box[0] * 100 + '%;top:' + box[1] * 100 + '%;width:' + box[2] * 100 + '%;height:' + box[3] * 100 + '%';
+  $('ltbox').appendChild(d);
+}
+function renderTags() {
+  const x = F[cur]; const row = $('lttags'); row.textContent = ''; showSbox(null);
+  if (!x) return;
+  (x.c || []).forEach(id => {
+    const c = cabinMap[id]; const cr = (credits[x.id] || []).find(a => a.cabin === id);
+    row.appendChild(tg('conf', c ? c.label : id, cr ? 'added by ' + cr.by + ' · ' + cr.date : ''));
+  });
+  (x.v || []).forEach(id => {
+    const v = visMap[id];
+    row.appendChild(tg('vis', v ? v.label : id, 'in the photo'));
+  });
+  (credits[x.id] || []).filter(a => a.kind !== 'cabin').forEach(a => row.appendChild(tg('conf', a.label || a.id, 'added by ' + a.by + ' · ' + a.date)));
+  (x.s || []).forEach(t => {
+    const el = tg('sug', sugLabel(t), 'suggested'); el.title = 'Read from text in the photo by OCR. Not confirmed. Tap to outline where.';
+    el.onclick = () => ensureSug().then(det => {
+      const h = ((det[x.id] || []).find(z => z.t + ':' + z.id === t)); if (!h) return;
+      el.querySelector('.m').textContent = 'suggested · “' + h.text + '” · ' + Math.round(h.conf * 100) + '%'; showSbox(h.box);
+    });
+    row.appendChild(el);
+  });
+  adds.filter(a => a.frame === x.id).forEach(a => {
+    const el = tg('mine', a.label, a.status === 'sent' ? 'yours, sent' : 'yours, pending');
+    const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', 'Remove');
+    rm.onclick = () => { adds = adds.filter(z => z !== a); saveAdds(); renderTags(); if (cabinFilter || qFilter) applyFilter(false); };
+    el.appendChild(rm); row.appendChild(el);
+  });
+}
+const addp = $('addp');
+function openAdd() {
+  const sel = $('addcabin');
+  if (sel.options.length < 2) (D.cabins || []).slice().sort((a, b) => a.label.localeCompare(b.label, 'en', { numeric: true })).forEach(c => {
+    const o = document.createElement('option'); o.value = c.id; o.textContent = c.label; sel.appendChild(o);
+  });
+  const x = F[cur]; $('addfor').textContent = 'no. ' + pad4(x.n) + ' · ' + (x.title || '').slice(0, 70);
+  $('addcabin').value = ''; $('addtag').value = ''; $('addnote').value = '';
+  try { $('addby').value = localStorage.getItem(ADDK + '-by') || ''; } catch (e) {}
+  addp.hidden = false; $('addcabin').focus();
+}
+$('ltadd').onclick = () => { if (cur >= 0) openAdd(); };
+$('addx').onclick = () => { addp.hidden = true; };
+addp.onsubmit = e => {
+  e.preventDefault(); const x = F[cur]; if (!x) return;
+  const cab = $('addcabin').value, tag = $('addtag').value.trim().slice(0, 80), note = $('addnote').value.trim().slice(0, 300), by = $('addby').value.trim().slice(0, 60);
+  if (!cab && !tag) { $('addtag').focus(); return; }
+  try { localStorage.setItem(ADDK + '-by', by); } catch (er) {}
+  const base = { frame: x.id, n: x.n, page: x.page, title: (x.title || '').slice(0, 100), note, by, ts: new Date().toISOString(), status: 'pending' };
+  const put = a => { if (!adds.some(z => z.frame === a.frame && (z.cabin || z.label.toLowerCase()) === (a.cabin || a.label.toLowerCase()))) adds.push(a); };
+  if (cab) put({ ...base, cabin: cab, label: (cabinMap[cab] || {}).label || cab });
+  if (tag) put({ ...base, label: tag });
+  saveAdds(); addp.hidden = true; renderTags(); if (cabinFilter || qFilter) applyFilter(false);
+};
+function closeSheets() {
+  let any = false;
+  ['addp', 'subsheet', 'aboutsheet'].forEach(id => { const el = $(id); if (!el.hidden) { el.hidden = true; any = true; } });
+  return any;
+}
+/* submit: prefilled GitHub issue (primary) or mailto (fallback). Nothing is sent from the page itself. */
+function payload() {
+  const todo = adds.filter(a => a.status !== 'sent');
+  const by = (todo.find(a => a.by) || {}).by || '';
+  return { site: 'hollyburn-archive', version: 1, submitted: new Date().toISOString(), by,
+    items: todo.map(a => ({ frame: a.frame, n: a.n, page: a.page, title: a.title, cabin: a.cabin || '', label: a.label, note: a.note, by: a.by, ts: a.ts })) };
+}
+$('subbtn').onclick = () => {
+  const json = JSON.stringify(payload(), null, 1);
+  $('subjson').value = json;
+  const intro = 'Tag submission from the Hollyburn archive viewer. An editor reviews each item before it is added.\n\n';
+  let body = intro + '```json\n' + json + '\n```\n', long = false;
+  let gh = 'https://github.com/' + REPO + '/issues/new?labels=tag-submission&title=' + encodeURIComponent('Tag submission (' + payload().items.length + ')') + '&body=' + encodeURIComponent(body);
+  if (gh.length > 7000) { long = true; body = intro + 'The JSON is on your clipboard. Paste it between the fences:\n\n```json\n\n```\n'; gh = gh.split('&body=')[0] + '&body=' + encodeURIComponent(body); }
+  let mb = intro + json; const mlong = encodeURIComponent(mb).length > 1800;
+  if (mlong) mb = intro + 'Please paste the copied JSON here:\n\n';
+  $('subgh').href = gh;
+  $('submail').href = 'mailto:' + SUBMIT_MAIL + '?subject=' + encodeURIComponent('Hollyburn archive tag submission') + '&body=' + encodeURIComponent(mb);
+  $('submsg').textContent = (long || mlong ? 'Your list is long, so the JSON is copied to your clipboard when you press a button below; paste it into the message. ' : '')
+    + (SUBMIT_MAIL ? '' : 'The email button opens a blank “To”; address it to the archive editor. ') + 'After you send, these show as “yours, sent”.';
+  $('subsheet').hidden = false;
+  $('subsheet')._long = long || mlong;
+  // public repo metadata (no key): if Issues are switched off the GitHub button would 404, so say so
+  $('subgh').hidden = false;
+  fetch('https://api.github.com/repos/' + REPO).then(r => r.ok ? r.json() : null).then(j => {
+    if (j && j.has_issues === false) {
+      $('subgh').hidden = true;
+      $('submsg').textContent = 'GitHub issues are not switched on for this archive yet, so use email (or copy the JSON and send it to the editor). ' + $('submsg').textContent;
+    }
+  }).catch(() => {});
+};
+const copyJSON = () => { try { navigator.clipboard.writeText($('subjson').value); } catch (e) { $('subjson').select(); } };
+$('subcopy').onclick = () => { copyJSON(); $('submsg').textContent = 'Copied.'; };
+['subgh', 'submail'].forEach(id => $(id).addEventListener('click', () => {
+  if ($('subsheet')._long) copyJSON();
+  const ids = new Set(JSON.parse($('subjson').value).items.map(i => i.frame + '|' + i.ts));
+  adds.forEach(a => { if (ids.has(a.frame + '|' + a.ts)) a.status = 'sent'; }); saveAdds(); if (cur >= 0) renderTags();
+}));
+$('subclose').onclick = () => { $('subsheet').hidden = true; };
+$('aboutbtn').onclick = () => { $('aboutsheet').hidden = false; };
+$('aboutclose').onclick = () => { $('aboutsheet').hidden = true; };
+['subsheet', 'aboutsheet'].forEach(id => $(id).addEventListener('click', e => { if (e.target.id === id) $(id).hidden = true; }));
+$('sugtog').onclick = () => { sugOn = !sugOn; $('sugtog').setAttribute('aria-pressed', String(sugOn)); applyFilter(true); };
+rebuildUserIdx();
 
 /* ---------- boot ---------- */
 fetch('data/index.json').then(r => r.json()).then(d => {
@@ -774,5 +987,9 @@ fetch('data/index.json').then(r => r.json()).then(d => {
   requestAnimationFrame(loop);
 });
 addEventListener('resize', resize);
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', () => { if (cur >= 0) placeLift(false); });
+  visualViewport.addEventListener('scroll', () => { if (cur >= 0) placeLift(false); });
+}
 if (document.fonts) document.fonts.ready.then(() => { dirty = true; });
 })();
