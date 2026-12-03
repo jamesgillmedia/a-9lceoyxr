@@ -20,7 +20,7 @@ let L = null;            // layout
 let vw = 0, vh = 0, dpr = 1, TOP = 46;
 let s = 1, ox = 0, oy = 0;   // screen = (world - o) * s
 let dirty = true, cur = -1;  // cur = lifted frame index
-let multiTouch = false, ltZoom = { scale: 1, x: 0, y: 0 }, ltGest = null;
+let multiTouch = false, ltChromePinned = false, ltZoom = { scale: 1, x: 0, y: 0 }, ltGest = null;
 // box chrome: 'boxes' (full red outlines + tags), 'dim' (~28% outlines/tags, no red fill), 'hide' (none)
 const BOXK = 'archive-index-boxes', BOXV = ['boxes', 'dim', 'hide'];
 let bx = 'boxes';
@@ -333,19 +333,21 @@ vp.addEventListener('wheel', e => {
 }, { passive: false });
 vp.addEventListener('dblclick', e => e.preventDefault());
 function onSafariGesture(e) {
-  e.preventDefault();
-  const lift = document.getElementById('lt');
-  if (!lift || lift.hidden || cur < 0) return;
+  e.preventDefault(); // same as pre-fix: block Safari page-zoom
   if (e.type === 'gesturestart') {
     sw = null;
     multiTouch = true;
     ltGest = { scale0: ltZoom.scale, x0: ltZoom.x, y0: ltZoom.y };
   } else if (e.type === 'gesturechange' && ltGest) {
-    let scale = Math.max(1, Math.min(6, ltGest.scale0 * (e.scale || 1)));
-    ltZoom = scale <= 1.02 ? { scale: 1, x: 0, y: 0 } : { scale, x: ltGest.x0, y: ltGest.y0 };
-    applyLtZoom();
+    const lift = document.getElementById('lt');
+    if (lift && !lift.hidden && cur >= 0) {
+      let scale = Math.max(1, Math.min(6, ltGest.scale0 * (e.scale || 1)));
+      ltZoom = scale <= 1.02 ? { scale: 1, x: 0, y: 0 } : { scale, x: ltGest.x0, y: ltGest.y0 };
+      applyLtZoom();
+    }
   } else if (e.type === 'gestureend') {
     ltGest = null;
+    multiTouch = false;
     if (ltZoom.scale <= 1.02) { ltZoom = { scale: 1, x: 0, y: 0 }; applyLtZoom(); }
   }
 }
@@ -451,39 +453,41 @@ $('lttitle').onclick = () => { setHi(hi === F[cur].f ? null : F[cur].f); $('ltti
    (open-frame drag: the reel player's feel — one frame every 12 px after a 10 px
    horizontal start). Scrubs the current filtered set, in page/gallery order.
    Wheel steps nearby frames on desktop; arrows already call step(). */
-let sw = null, wheelAcc = 0, ltPtrs = new Map();
+let sw = null, wheelAcc = 0;
 function applyLtZoom() {
   const box = $('ltbox'); if (!box) return;
   box.style.transformOrigin = 'center center';
   box.style.transform = (ltZoom.scale === 1 && !ltZoom.x && !ltZoom.y)
     ? '' : `translate(${ltZoom.x}px,${ltZoom.y}px) scale(${ltZoom.scale})`;
+  if (ltZoom.scale <= 1.02) { ltChromePinned = false; setLtChromeVisible(true); }
+  else if (!ltChromePinned) setLtChromeVisible(false);
 }
 function resetLtZoom() {
-  ltZoom = { scale: 1, x: 0, y: 0 }; ltGest = null; applyLtZoom();
+  ltZoom = { scale: 1, x: 0, y: 0 }; ltGest = null; ltChromePinned = false; applyLtZoom();
 }
+function setLtChromeVisible(show) {
+  document.body.classList.toggle('lt-zoom-hide', !show);
+}
+/* Minimal multi-touch guard only: never preventDefault, keep listeners passive
+   so single-finger scrub matches the pre-pinch build. */
 fig.addEventListener('touchstart', e => {
-  if (e.touches.length > 1) { multiTouch = true; sw = null; e.preventDefault(); }
-}, { passive: false });
-fig.addEventListener('touchmove', e => {
-  if (e.touches.length > 1 || multiTouch) { sw = null; e.preventDefault(); }
-}, { passive: false });
-fig.addEventListener('touchend', e => { if (e.touches.length === 0) multiTouch = false; });
-fig.addEventListener('touchcancel', e => { if (e.touches.length === 0) multiTouch = false; });
+  if (e.touches.length > 1) { multiTouch = true; sw = null; }
+}, { passive: true });
+fig.addEventListener('touchend', e => { if (e.touches.length < 2) multiTouch = false; }, { passive: true });
+fig.addEventListener('touchcancel', e => { if (e.touches.length < 2) multiTouch = false; }, { passive: true });
 fig.addEventListener('pointerdown', e => {
   if (e.button && e.button !== 0) return;
-  ltPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (ltPtrs.size > 1 || multiTouch) { sw = null; return; }
-  sw = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId, g0: cur, scrub: false, pan: ltZoom.scale > 1.02 };
+  if (multiTouch) { sw = null; return; }
+  sw = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId, g0: cur, scrub: false };
   try { fig.setPointerCapture(e.pointerId); } catch (err) {}
 });
 fig.addEventListener('pointermove', e => {
-  if (ltPtrs.has(e.pointerId)) ltPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (ltPtrs.size > 1 || multiTouch) { sw = null; return; }
+  if (multiTouch) { sw = null; return; }
   if (!sw || sw.id !== e.pointerId || cur < 0) return;
   const tx = e.clientX - sw.x0, ty = e.clientY - sw.y0;
-  if (sw.pan || ltZoom.scale > 1.02) {
+  if (ltZoom.scale > 1.02) {
     ltZoom.x += e.clientX - sw.x; ltZoom.y += e.clientY - sw.y;
-    sw.x = e.clientX; sw.y = e.clientY; applyLtZoom(); return;
+    sw.x = e.clientX; sw.y = e.clientY; sw.scrub = true; applyLtZoom(); return;
   }
   // drag across: scrub, a frame every 12 px (the reel player's feel)
   if (!sw.scrub && Math.abs(tx) > 10 && Math.abs(tx) > Math.abs(ty)) { sw.scrub = true; fig.classList.remove('anim'); }
@@ -493,10 +497,19 @@ fig.addEventListener('pointermove', e => {
   }
 });
 function endScrub(e) {
-  ltPtrs.delete(e.pointerId);
   if (!sw || sw.id !== e.pointerId) return;
-  const dx = e.clientX - sw.x0, dy = e.clientY - sw.y0, was = sw.scrub, pan = sw.pan; sw = null;
-  if (was || pan || multiTouch || ltZoom.scale > 1.02) return;
+  const dx = e.clientX - sw.x0, dy = e.clientY - sw.y0, was = sw.scrub; sw = null;
+  if (multiTouch) return;
+  if (ltZoom.scale > 1.02) {
+    // single tap while zoomed: bring caption/chrome back (or hide again)
+    if (!was && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+      const show = document.body.classList.contains('lt-zoom-hide');
+      ltChromePinned = show;
+      setLtChromeVisible(show);
+    }
+    return;
+  }
+  if (was) return;
   if (dy > 70 && Math.abs(dy) > Math.abs(dx) * 1.3) closeLift();
 }
 fig.addEventListener('pointerup', endScrub);
