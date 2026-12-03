@@ -1,0 +1,3250 @@
+{
+  "source": {
+    "register": {
+      "title": "Cabin Register – Hollyburn Ridge, By Cabin Name (alphabetical, includes Freehold and Lodge Areas)",
+      "author": "Karl Ricker",
+      "pages": 5,
+      "url": "https://www.hollyburnheritage.ca/cabins/karl-ricker-s-hollyburn-ridge-cabin-study-overview/karl-ricker-s-hollyburn-cabin-study-iv-data-summaries/",
+      "role": "primary name↔number table"
+    },
+    "owners_1963": {
+      "title": "Alphabetical List of Cabin Owners (1963) with their cabin site numbers",
+      "url": "https://www.hollyburnheritage.ca/cabins/karl-ricker-s-hollyburn-ridge-cabin-study-overview/karl-ricker-s-hollyburn-cabin-study-iv-data-summaries/",
+      "role": "companion table to the 1963 map directory; confirms site numbers and 1963 owners (not cabin names)"
+    },
+    "map_1963": {
+      "title": "1963 Boy Scout Map of the Municipal Cabin Sites on Hollyburn Ridge",
+      "url": "https://www.hollyburnheritage.ca/history/1962-boy-scout-map-hollyburn-mtn/1963-boy-scout-map-hollyburn-mtn/",
+      "image": "https://www.hollyburnheritage.ca/attachments/Image/1963-Boy-Scout-Map_HBMtnWeb.jpg",
+      "role": "map Karl used in the cabin study; right-hand 'Directory of Cabins and Owners' lists site numbers. Web image is too small to transcribe names from, so the Data Summaries owners list is used as that directory's table."
+    },
+    "map_1962": {
+      "title": "1962 Boy Scout Map of Hollyburn Mtn",
+      "url": "https://www.hollyburnheritage.ca/history/1962-boy-scout-map-hollyburn-mtn/",
+      "image": "https://www.hollyburnheritage.ca/attachments/Image/BoyScoutsMap62Web_3.jpg",
+      "role": "earlier edition of the same scout map; not used as the name table"
+    },
+    "freehold_photos": {
+      "title": "Freehold Cabins on Hollyburn Ridge (photo captions)",
+      "url": "https://www.hollyburnheritage.ca/cabins/hollyburn-ridge-cabin-photos/freehold-cabins-on-hollyburn-ridge/",
+      "role": "confirms lettered freehold site IDs and names in captions"
+    }
+  },
+  "by_id": {
+    "165": {
+      "names": [
+        "Akeman Plus Four",
+        "Keman Plus Four"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "316": {
+      "names": [
+        "Alasker Inn"
+      ],
+      "aka": [
+        "Opoots"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "203": {
+      "names": [
+        "Ptarmigan Inn"
+      ],
+      "aka": [
+        "Alpenrose",
+        "Maxwell House"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "276": {
+      "names": [
+        "Zorg-In-The-Woods"
+      ],
+      "aka": [
+        "Anti Toxin",
+        "Antitoxin",
+        "Clyde Ave",
+        "Clyde Avenue",
+        "Zorg in the Woods"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "159": {
+      "names": [
+        "Diddle Inn"
+      ],
+      "aka": [
+        "A River Runs Through It"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "263": {
+      "names": [
+        "Barkingjoe"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "185": {
+      "names": [
+        "Bear Paw"
+      ],
+      "aka": [
+        "Les' Ranger Station",
+        "Ranger Station"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "222": {
+      "names": [
+        "Haida Hut"
+      ],
+      "aka": [
+        "Small Wonder"
+      ],
+      "formerly": [
+        "Beehive",
+        "Bee Hive"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "235": {
+      "names": [
+        "Challenger Inn"
+      ],
+      "aka": [
+        "Belsheers",
+        "Belle Cheers",
+        "Challenge Her Inn"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "139": {
+      "names": [
+        "Bilge"
+      ],
+      "aka": [
+        "The Bilge"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "a5": {
+      "names": [
+        "Chateau Cypress"
+      ],
+      "aka": [
+        "Blachut's Bedside Manor"
+      ],
+      "formerly": [
+        "T'amakin"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "285": {
+      "names": [
+        "Blueberry Inn"
+      ],
+      "aka": [],
+      "formerly": [
+        "Holiday Inn"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "91": {
+      "names": [
+        "Tilting Hut"
+      ],
+      "aka": [
+        "Buckaroo",
+        "Tilting (Hut) Inn"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "286": {
+      "names": [
+        "Burnabee Chalet"
+      ],
+      "aka": [
+        "Burnaby Royal Chalet"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "220": {
+      "names": [
+        "Bus Stop"
+      ],
+      "aka": [
+        "The Bus Stop",
+        "The Busstop"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "241": {
+      "names": [
+        "Cackle Inn"
+      ],
+      "aka": [
+        "Blue Ox",
+        "The Blue Ox",
+        "Cackle In"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "a4": {
+      "names": [
+        "Canadian Passage"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "184": {
+      "names": [
+        "Carnegie Hall"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "a3": {
+      "names": [
+        "Canucks"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "a7-north": {
+      "names": [
+        "Casa Loma"
+      ],
+      "aka": [
+        "Caseta Loma"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "269": {
+      "names": [
+        "Karjim"
+      ],
+      "aka": [],
+      "formerly": [
+        "Cats Meow",
+        "Cat's Meow"
+      ],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "284": {
+      "names": [
+        "Sno Haven"
+      ],
+      "aka": [
+        "Cat's Whiskers",
+        "Sno-Haven"
+      ],
+      "formerly": [
+        "Telaro"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "153": {
+      "names": [
+        "Chimo"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "283": {
+      "names": [
+        "Times Square"
+      ],
+      "aka": [
+        "City Lights"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "204": {
+      "names": [
+        "Club Med"
+      ],
+      "aka": [
+        "Yogi Bear"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "278": {
+      "names": [
+        "Rockswell Inn"
+      ],
+      "aka": [
+        "Cocks Well Inn",
+        "(C)ocks Well Inn"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "193": {
+      "names": [
+        "College Inn",
+        "The College Inn"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "239": {
+      "names": [
+        "Coop"
+      ],
+      "aka": [
+        "Co-op"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "169": {
+      "names": [
+        "Corm Inn"
+      ],
+      "aka": [
+        "Stewart Crescent Inn"
+      ],
+      "formerly": [
+        "Steward Crescent Inn"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "198": {
+      "names": [
+        "Schechem"
+      ],
+      "aka": [
+        "Cypress Beach Resort"
+      ],
+      "formerly": [
+        "Tryunfindit"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "a8-south": {
+      "names": [
+        "Deaconsville",
+        "Heney's Haunt"
+      ],
+      "aka": [
+        "Deac'sville"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "251": {
+      "names": [
+        "Detour"
+      ],
+      "aka": [
+        "Weeski"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "273": {
+      "names": [
+        "Devil's Club",
+        "The Devil's Club",
+        "Devils Club"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td",
+        "uncertain"
+      ],
+      "uncertain": true
+    },
+    "227": {
+      "names": [
+        "Die Adlerruhe",
+        "Die Adlerrühe"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "215": {
+      "names": [
+        "Divvy Inn"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "247": {
+      "names": [
+        "The Doghouse"
+      ],
+      "aka": [
+        "Doghouse",
+        "Swanson's Doghouse",
+        "Swansons Doghouse",
+        "Swansons Dog House",
+        "The Taproom"
+      ],
+      "formerly": [
+        "Red Pony Tap Room"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "237": {
+      "names": [
+        "Drag'n Inn"
+      ],
+      "aka": [
+        "Library Cabin"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "181": {
+      "names": [
+        "Dun Roam Inn"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "170": {
+      "names": [
+        "Totem Inn"
+      ],
+      "aka": [
+        "Eighth Totem",
+        "8th Totem"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "236": {
+      "names": [
+        "Holler Inn"
+      ],
+      "aka": [
+        "Elby",
+        "Lord Byng"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "162": {
+      "names": [
+        "El Dorado"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "206": {
+      "names": [
+        "Farside"
+      ],
+      "aka": [
+        "The Far Side",
+        "The Farside"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "311": {
+      "names": [],
+      "aka": [
+        "FASP",
+        "First Aid Ski Patrol",
+        "Ski Patrol Cabin"
+      ],
+      "formerly": [
+        "Spaghetti House"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "238": {
+      "names": [
+        "First Class Spirit"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "136": {
+      "names": [
+        "First WV Cubs & Scouts"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td",
+        "uncertain"
+      ],
+      "uncertain": true
+    },
+    "219": {
+      "names": [
+        "Five Mile House"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "152": {
+      "names": [
+        "Fjellheim"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "207": {
+      "names": [
+        "Foo"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "148": {
+      "names": [
+        "Fool's Paradise",
+        "Fools Paradise"
+      ],
+      "aka": [],
+      "formerly": [
+        "Millhouse"
+      ],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "d10": {
+      "names": [
+        "Forks"
+      ],
+      "aka": [
+        "The Forks Store"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "146": {
+      "names": [
+        "Ganzallein Inn"
+      ],
+      "aka": [
+        "Ganzallein"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "158": {
+      "names": [
+        "Georgia"
+      ],
+      "aka": [
+        "22nd CM",
+        "Twenty Second CM"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "199": {
+      "names": [
+        "Gitchiegoomy"
+      ],
+      "aka": [
+        "Gitchiegoomie",
+        "Gitchagoomy",
+        "Swish Inn"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "259": {
+      "names": [
+        "Glass House"
+      ],
+      "aka": [
+        "The Glass House"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "94": {
+      "names": [
+        "Mike's Inn"
+      ],
+      "aka": [
+        "Golden Nematode"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "126": {
+      "names": [
+        "Goon Hut",
+        "The Goon Hut"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "300": {
+      "names": [
+        "Grotto"
+      ],
+      "aka": [
+        "Hollyburn Mtn. Explor.",
+        "YMCA"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "244": {
+      "names": [
+        "Habitat"
+      ],
+      "aka": [],
+      "formerly": [
+        "Sky Tavern"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "183": {
+      "names": [
+        "Haida Lodge"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "172": {
+      "names": [
+        "Hakuna Matata",
+        "Shake Shack",
+        "The Shake Shack"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "249": {
+      "names": [
+        "Halfway Inn"
+      ],
+      "aka": [
+        "Half Way Inn"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "201": {
+      "names": [
+        "Hangover Hut"
+      ],
+      "aka": [],
+      "formerly": [
+        "Misty Manor"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "299": {
+      "names": [
+        "Hangover Hut"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "secondary_site_for_name",
+        "td"
+      ],
+      "uncertain": false
+    },
+    "291": {
+      "names": [
+        "Hangover Hut"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "secondary_site_for_name",
+        "td"
+      ],
+      "uncertain": false
+    },
+    "205": {
+      "names": [
+        "Harmany House"
+      ],
+      "aka": [
+        "Indolence",
+        "Harmany Hall"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "127": {
+      "names": [
+        "Hellsapoppin"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "b4": {
+      "names": [
+        "Hexagon"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "274": {
+      "names": [
+        "Hick'ry House"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "93": {
+      "names": [
+        "High Hopes"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "255": {
+      "names": [
+        "Hillbillies"
+      ],
+      "aka": [
+        "Hobo"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "320": {
+      "names": [
+        "Hollyburn Hilton"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "225": {
+      "names": [
+        "Holmenkollen"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "a1": {
+      "names": [
+        "Holmstead"
+      ],
+      "aka": [
+        "Holmstead #2"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "262": {
+      "names": [
+        "Hwis-Ki-Jacks",
+        "Taj Mahal"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td",
+        "uncertain"
+      ],
+      "uncertain": true
+    },
+    "252": {
+      "names": [
+        "Hwis-Ki-Jacks"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "secondary_site_for_name",
+        "td",
+        "uncertain"
+      ],
+      "uncertain": true
+    },
+    "191": {
+      "names": [
+        "Hycummin"
+      ],
+      "aka": [
+        "Hike'Em Inn"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "248": {
+      "names": [
+        "Idle Wise"
+      ],
+      "aka": [],
+      "formerly": [
+        "Shasta"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "267": {
+      "names": [
+        "Idlers Roost"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "289": {
+      "names": [
+        "Inn At Last",
+        "Renfrew Street"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "265": {
+      "names": [
+        "Jo-Ann's-Burg"
+      ],
+      "aka": [
+        "Jo-Anns-Berg"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "151": {
+      "names": [
+        "Ke-Bri-Ro-Inn"
+      ],
+      "aka": [
+        "Lyander Maur Ear"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "254": {
+      "names": [
+        "Kongsberg",
+        "Skeena"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td",
+        "uncertain"
+      ],
+      "uncertain": true
+    },
+    "b6": {
+      "names": [
+        "Kudibucka"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "302": {
+      "names": [
+        "Kwitchur-Bellyakin"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "243": {
+      "names": [
+        "Lamp Lighter"
+      ],
+      "aka": [
+        "Lamplighter"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "261": {
+      "names": [
+        "Lazy Daze"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "154": {
+      "names": [
+        "The Brown Jug"
+      ],
+      "aka": [
+        "Little Brown Jug",
+        "Souselander"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "a10": {
+      "names": [
+        "Maison Vert"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "214": {
+      "names": [
+        "Tickety Boo",
+        "The Tickety Boo"
+      ],
+      "aka": [],
+      "formerly": [
+        "Mildew Manor"
+      ],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "a7-south": {
+      "names": [
+        "Mountain Robin"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "272": {
+      "names": [
+        "Nestin"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "182": {
+      "names": [
+        "Sigi's Hideout"
+      ],
+      "aka": [],
+      "formerly": [
+        "Norah's Ark"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "97": {
+      "names": [
+        "Nomads"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "287": {
+      "names": [
+        "Nootka"
+      ],
+      "aka": [
+        "Nootka Lodge"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "288": {
+      "names": [
+        "Nordic"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "195": {
+      "names": [
+        "Norselander"
+      ],
+      "aka": [],
+      "formerly": [
+        "Two Deuces"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "132": {
+      "names": [
+        "Off-Hand Manor"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "224": {
+      "names": [
+        "Skol"
+      ],
+      "aka": [],
+      "formerly": [
+        "Old Style"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "233": {
+      "names": [
+        "Trimmers"
+      ],
+      "aka": [
+        "Old-Timer",
+        "Old Timer"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "a18": {
+      "names": [
+        "O-So-Ko-Z"
+      ],
+      "aka": [
+        "O-so-ko-z"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "240": {
+      "names": [
+        "Past Time"
+      ],
+      "aka": [
+        "Pastime"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "d11": {
+      "names": [
+        "Pie Shop"
+      ],
+      "aka": [
+        "The Pie Shop"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "178": {
+      "names": [
+        "Plus Fours South"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "179": {
+      "names": [
+        "Plus Fours North"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "157": {
+      "names": [
+        "Ria-Ora"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "318": {
+      "names": [
+        "Rockmount on the Knoll"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "161": {
+      "names": [
+        "Roosters Coop"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "150": {
+      "names": [
+        "Ultima Thule"
+      ],
+      "aka": [],
+      "formerly": [
+        "Rue Inn"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "226": {
+      "names": [
+        "Sans Souchi Inn"
+      ],
+      "aka": [
+        "Sans Souci Inn",
+        "Sams Souchi Inn"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "290": {
+      "names": [
+        "The House"
+      ],
+      "aka": [
+        "Schlatchof Funf"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "208": {
+      "names": [
+        "Shilly Chalet",
+        "Shilly Châlet"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "257": {
+      "names": [
+        "Shiverless Knights",
+        "Shiverless (K)nights"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "213": {
+      "names": [
+        "Sidewinders"
+      ],
+      "aka": [
+        "The Sidewinders"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "166": {
+      "names": [
+        "Skiesta"
+      ],
+      "aka": [],
+      "formerly": [
+        "Two Ton",
+        "2 Ton"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "211": {
+      "names": [
+        "Ski Heil"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "277": {
+      "names": [
+        "Ski Rockets"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "155": {
+      "names": [
+        "Skogeheim"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "b13": {
+      "names": [
+        "Skunk Hollow"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "264": {
+      "names": [
+        "Sleepy Hollow"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "164": {
+      "names": [
+        "Staggering Arms"
+      ],
+      "aka": [
+        "Snow Inn",
+        "Snowcrest",
+        "The Rockies"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "194": {
+      "names": [
+        "Whisky Jack"
+      ],
+      "aka": [
+        "Whiskey-Jack",
+        "Whiskey Jack"
+      ],
+      "formerly": [
+        "Snowshoe Inn"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "230": {
+      "names": [
+        "Snuggle Inn"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "173": {
+      "names": [
+        "Sourdoughs"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "234": {
+      "names": [
+        "St. George's Drag'n Inn"
+      ],
+      "aka": [
+        "St. George's Drag Inn"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "218": {
+      "names": [
+        "St. Moritz"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "175": {
+      "names": [
+        "Stags"
+      ],
+      "aka": [
+        "The Stags"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "187": {
+      "names": [
+        "Stone Hut"
+      ],
+      "aka": [
+        "Stone Haven"
+      ],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "232": {
+      "names": [
+        "Sylva Inn"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "156": {
+      "names": [
+        "TBA"
+      ],
+      "aka": [],
+      "formerly": [
+        "Trail Toppers"
+      ],
+      "flags": [],
+      "uncertain": false
+    },
+    "176": {
+      "names": [
+        "Thunderbird"
+      ],
+      "aka": [
+        "T-Bird"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "168": {
+      "names": [
+        "Te-A'nurnura"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "292": {
+      "names": [
+        "Teahouse"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "260": {
+      "names": [
+        "The Loganberry Lancers"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "293": {
+      "names": [
+        "The Longhouse"
+      ],
+      "aka": [
+        "The Long House"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "202": {
+      "names": [
+        "The Shack"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "171": {
+      "names": [
+        "The Swiss Chalet",
+        "The Swiss Châlet"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "229": {
+      "names": [
+        "The Tin Hut",
+        "Tin Hut"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "223": {
+      "names": [
+        "The Tool Shed"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "186": {
+      "names": [
+        "The Esquire"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "uncertain"
+      ],
+      "uncertain": true
+    },
+    "231": {
+      "names": [
+        "The Viking"
+      ],
+      "aka": [
+        "Viking"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "95": {
+      "names": [
+        "Third NV Scouts"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td",
+        "uncertain"
+      ],
+      "uncertain": true
+    },
+    "99": {
+      "names": [
+        "Third NV Scouts"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "secondary_site_for_name",
+        "td",
+        "uncertain"
+      ],
+      "uncertain": true
+    },
+    "a6": {
+      "names": [
+        "Thistledew"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "137": {
+      "names": [
+        "Tigh-Na-Brirarch"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "145": {
+      "names": [
+        "Timberlein"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "210": {
+      "names": [
+        "Totem Hut"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "209": {
+      "names": [
+        "Town Hall"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "246": {
+      "names": [
+        "Trails of Hofman"
+      ],
+      "aka": [
+        "Trails of Hoffman"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "167": {
+      "names": [
+        "Try and Find It"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "319": {
+      "names": [
+        "Tweedies Tipsy Tavern"
+      ],
+      "aka": [
+        "Tweedy's Tavern",
+        "Whistlers Lodge"
+      ],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "212": {
+      "names": [
+        "Two Mug Inn"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "221": {
+      "names": [
+        "Upper Ganges Road"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "b5": {
+      "names": [
+        "Valhalla"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td"
+      ],
+      "uncertain": false
+    },
+    "180": {
+      "names": [
+        "Vennskap"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "279": {
+      "names": [
+        "Venture Inn"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "281": {
+      "names": [
+        "Wee Nip Inn"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [],
+      "uncertain": false
+    },
+    "a16": {
+      "names": [
+        "Weir Here"
+      ],
+      "aka": [],
+      "formerly": [],
+      "flags": [
+        "td",
+        "uncertain"
+      ],
+      "uncertain": true
+    }
+  },
+  "name_to_ids": {
+    "akeman plus four": [
+      "165"
+    ],
+    "alasker inn": [
+      "316"
+    ],
+    "alpenrose": [
+      "203"
+    ],
+    "anti toxin": [
+      "276"
+    ],
+    "antitoxin": [
+      "276"
+    ],
+    "a river runs through it": [
+      "159"
+    ],
+    "barkingjoe": [
+      "263"
+    ],
+    "bear paw": [
+      "185"
+    ],
+    "les ranger station": [
+      "185"
+    ],
+    "beehive": [
+      "222"
+    ],
+    "bee hive": [
+      "222"
+    ],
+    "belsheers": [
+      "235"
+    ],
+    "belle cheers": [
+      "235"
+    ],
+    "bilge": [
+      "139"
+    ],
+    "blachuts bedside manor": [
+      "a5"
+    ],
+    "blueberry inn": [
+      "285"
+    ],
+    "buckaroo": [
+      "91"
+    ],
+    "tilting hut": [
+      "91"
+    ],
+    "tilting hut inn": [
+      "91"
+    ],
+    "burnabee chalet": [
+      "286"
+    ],
+    "burnaby royal chalet": [
+      "286"
+    ],
+    "bus stop": [
+      "220"
+    ],
+    "busstop": [
+      "220"
+    ],
+    "blue ox": [
+      "241"
+    ],
+    "cackle inn": [
+      "241"
+    ],
+    "cackle in": [
+      "241"
+    ],
+    "canadian passage": [
+      "a4"
+    ],
+    "carnegie hall": [
+      "184"
+    ],
+    "canucks": [
+      "a3"
+    ],
+    "casa loma": [
+      "a7-north"
+    ],
+    "caseta loma": [
+      "a7-north"
+    ],
+    "cats meow": [
+      "269"
+    ],
+    "cats whiskers": [
+      "284"
+    ],
+    "challenger inn": [
+      "235"
+    ],
+    "challenge her inn": [
+      "235"
+    ],
+    "chateau cypress": [
+      "a5"
+    ],
+    "tamakin": [
+      "a5"
+    ],
+    "chimo": [
+      "153"
+    ],
+    "city lights": [
+      "283"
+    ],
+    "club med": [
+      "204"
+    ],
+    "yogi bear": [
+      "204"
+    ],
+    "cocks well inn": [
+      "278"
+    ],
+    "c ocks well inn": [
+      "278"
+    ],
+    "college inn": [
+      "193"
+    ],
+    "clyde ave": [
+      "276"
+    ],
+    "clyde avenue": [
+      "276"
+    ],
+    "coop": [
+      "239"
+    ],
+    "co op": [
+      "239"
+    ],
+    "corm inn": [
+      "169"
+    ],
+    "cypress beach resort": [
+      "198"
+    ],
+    "deaconsville": [
+      "a8-south"
+    ],
+    "deacsville": [
+      "a8-south"
+    ],
+    "detour": [
+      "251"
+    ],
+    "weeski": [
+      "251"
+    ],
+    "devils club": [
+      "273"
+    ],
+    "diddle inn": [
+      "159"
+    ],
+    "die adlerruhe": [
+      "227"
+    ],
+    "die adlerr he": [
+      "227"
+    ],
+    "divvy inn": [
+      "215"
+    ],
+    "doghouse": [
+      "247"
+    ],
+    "swansons doghouse": [
+      "247"
+    ],
+    "swansons dog house": [
+      "247"
+    ],
+    "red pony tap room": [
+      "247"
+    ],
+    "taproom": [
+      "247"
+    ],
+    "dragn inn": [
+      "237"
+    ],
+    "library cabin": [
+      "237"
+    ],
+    "dun roam inn": [
+      "181"
+    ],
+    "eighth totem": [
+      "170"
+    ],
+    "8th totem": [
+      "170"
+    ],
+    "elby": [
+      "236"
+    ],
+    "lord byng": [
+      "236"
+    ],
+    "el dorado": [
+      "162"
+    ],
+    "farside": [
+      "206"
+    ],
+    "far side": [
+      "206"
+    ],
+    "fasp": [
+      "311"
+    ],
+    "first aid ski patrol": [
+      "311"
+    ],
+    "spaghetti house": [
+      "311"
+    ],
+    "first class spirit": [
+      "238"
+    ],
+    "first wv cubs scouts": [
+      "136"
+    ],
+    "five mile house": [
+      "219"
+    ],
+    "fjellheim": [
+      "152"
+    ],
+    "foo": [
+      "207"
+    ],
+    "fools paradise": [
+      "148"
+    ],
+    "forks": [
+      "d10"
+    ],
+    "forks store": [
+      "d10"
+    ],
+    "ganzallein inn": [
+      "146"
+    ],
+    "ganzallein": [
+      "146"
+    ],
+    "georgia": [
+      "158"
+    ],
+    "22nd cm": [
+      "158"
+    ],
+    "twenty second cm": [
+      "158"
+    ],
+    "gitchiegoomy": [
+      "199"
+    ],
+    "gitchiegoomie": [
+      "199"
+    ],
+    "gitchagoomy": [
+      "199"
+    ],
+    "swish inn": [
+      "199"
+    ],
+    "glass house": [
+      "259"
+    ],
+    "golden nematode": [
+      "94"
+    ],
+    "goon hut": [
+      "126"
+    ],
+    "grotto": [
+      "300"
+    ],
+    "hollyburn mtn explor": [
+      "300"
+    ],
+    "ymca": [
+      "300"
+    ],
+    "habitat": [
+      "244"
+    ],
+    "sky tavern": [
+      "244"
+    ],
+    "haida hut": [
+      "222"
+    ],
+    "small wonder": [
+      "222"
+    ],
+    "haida lodge": [
+      "183"
+    ],
+    "hakuna matata": [
+      "172"
+    ],
+    "halfway inn": [
+      "249"
+    ],
+    "half way inn": [
+      "249"
+    ],
+    "hangover hut": [
+      "201",
+      "299",
+      "291"
+    ],
+    "misty manor": [
+      "201"
+    ],
+    "harmany house": [
+      "205"
+    ],
+    "indolence": [
+      "205"
+    ],
+    "harmany hall": [
+      "205"
+    ],
+    "hellsapoppin": [
+      "127"
+    ],
+    "hexagon": [
+      "b4"
+    ],
+    "hickry house": [
+      "274"
+    ],
+    "high hopes": [
+      "93"
+    ],
+    "hillbillies": [
+      "255"
+    ],
+    "hobo": [
+      "255"
+    ],
+    "holiday inn": [
+      "285"
+    ],
+    "hollyburn hilton": [
+      "320"
+    ],
+    "holler inn": [
+      "236"
+    ],
+    "holmenkollen": [
+      "225"
+    ],
+    "holmstead": [
+      "a1"
+    ],
+    "holmstead 2": [
+      "a1"
+    ],
+    "hwis ki jacks": [
+      "262",
+      "252"
+    ],
+    "hycummin": [
+      "191"
+    ],
+    "hikeem inn": [
+      "191"
+    ],
+    "heneys haunt": [
+      "a8-south"
+    ],
+    "idle wise": [
+      "248"
+    ],
+    "idlers roost": [
+      "267"
+    ],
+    "inn at last": [
+      "289"
+    ],
+    "jo anns burg": [
+      "265"
+    ],
+    "jo anns berg": [
+      "265"
+    ],
+    "karjim": [
+      "269"
+    ],
+    "ke bri ro inn": [
+      "151"
+    ],
+    "lyander maur ear": [
+      "151"
+    ],
+    "keman plus four": [
+      "165"
+    ],
+    "kongsberg": [
+      "254"
+    ],
+    "kudibucka": [
+      "b6"
+    ],
+    "kwitchur bellyakin": [
+      "302"
+    ],
+    "lamp lighter": [
+      "243"
+    ],
+    "lamplighter": [
+      "243"
+    ],
+    "lazy daze": [
+      "261"
+    ],
+    "little brown jug": [
+      "154"
+    ],
+    "brown jug": [
+      "154"
+    ],
+    "souselander": [
+      "154"
+    ],
+    "maison vert": [
+      "a10"
+    ],
+    "maxwell house": [
+      "203"
+    ],
+    "ptarmigan inn": [
+      "203"
+    ],
+    "mikes inn": [
+      "94"
+    ],
+    "mildew manor": [
+      "214"
+    ],
+    "tickety boo": [
+      "214"
+    ],
+    "millhouse": [
+      "148"
+    ],
+    "mountain robin": [
+      "a7-south"
+    ],
+    "nestin": [
+      "272"
+    ],
+    "norahs ark": [
+      "182"
+    ],
+    "sigis hideout": [
+      "182"
+    ],
+    "nomads": [
+      "97"
+    ],
+    "nootka": [
+      "287"
+    ],
+    "nootka lodge": [
+      "287"
+    ],
+    "nordic": [
+      "288"
+    ],
+    "norselander": [
+      "195"
+    ],
+    "two deuces": [
+      "195"
+    ],
+    "off hand manor": [
+      "132"
+    ],
+    "old style": [
+      "224"
+    ],
+    "skol": [
+      "224"
+    ],
+    "old timer": [
+      "233"
+    ],
+    "trimmers": [
+      "233"
+    ],
+    "opoots": [
+      "316"
+    ],
+    "o so ko z": [
+      "a18"
+    ],
+    "past time": [
+      "240"
+    ],
+    "pastime": [
+      "240"
+    ],
+    "pie shop": [
+      "d11"
+    ],
+    "plus fours south": [
+      "178"
+    ],
+    "plus fours north": [
+      "179"
+    ],
+    "ranger station": [
+      "185"
+    ],
+    "renfrew street": [
+      "289"
+    ],
+    "ria ora": [
+      "157"
+    ],
+    "rockmount on the knoll": [
+      "318"
+    ],
+    "rockswell inn": [
+      "278"
+    ],
+    "roosters coop": [
+      "161"
+    ],
+    "rue inn": [
+      "150"
+    ],
+    "ultima thule": [
+      "150"
+    ],
+    "sans souchi inn": [
+      "226"
+    ],
+    "sans souci inn": [
+      "226"
+    ],
+    "sams souchi inn": [
+      "226"
+    ],
+    "schechem": [
+      "198"
+    ],
+    "tryunfindit": [
+      "198"
+    ],
+    "schlatchof funf": [
+      "290"
+    ],
+    "house": [
+      "290"
+    ],
+    "shake shack": [
+      "172"
+    ],
+    "shasta": [
+      "248"
+    ],
+    "shilly chalet": [
+      "208"
+    ],
+    "shilly ch let": [
+      "208"
+    ],
+    "shiverless knights": [
+      "257"
+    ],
+    "shiverless k nights": [
+      "257"
+    ],
+    "sidewinders": [
+      "213"
+    ],
+    "skeena": [
+      "254"
+    ],
+    "skiesta": [
+      "166"
+    ],
+    "two ton": [
+      "166"
+    ],
+    "2 ton": [
+      "166"
+    ],
+    "ski heil": [
+      "211"
+    ],
+    "ski patrol cabin": [
+      "311"
+    ],
+    "ski rockets": [
+      "277"
+    ],
+    "skogeheim": [
+      "155"
+    ],
+    "skunk hollow": [
+      "b13"
+    ],
+    "sleepy hollow": [
+      "264"
+    ],
+    "sno haven": [
+      "284"
+    ],
+    "telaro": [
+      "284"
+    ],
+    "snow inn": [
+      "164"
+    ],
+    "snowcrest": [
+      "164"
+    ],
+    "staggering arms": [
+      "164"
+    ],
+    "rockies": [
+      "164"
+    ],
+    "snowshoe inn": [
+      "194"
+    ],
+    "whisky jack": [
+      "194"
+    ],
+    "whiskey jack": [
+      "194"
+    ],
+    "snuggle inn": [
+      "230"
+    ],
+    "sourdoughs": [
+      "173"
+    ],
+    "st georges dragn inn": [
+      "234"
+    ],
+    "st georges drag inn": [
+      "234"
+    ],
+    "st moritz": [
+      "218"
+    ],
+    "stags": [
+      "175"
+    ],
+    "steward crescent inn": [
+      "169"
+    ],
+    "stewart crescent inn": [
+      "169"
+    ],
+    "stone hut": [
+      "187"
+    ],
+    "stone haven": [
+      "187"
+    ],
+    "sylva inn": [
+      "232"
+    ],
+    "tba": [
+      "156"
+    ],
+    "trail toppers": [
+      "156"
+    ],
+    "thunderbird": [
+      "176"
+    ],
+    "t bird": [
+      "176"
+    ],
+    "taj mahal": [
+      "262"
+    ],
+    "te anurnura": [
+      "168"
+    ],
+    "teahouse": [
+      "292"
+    ],
+    "loganberry lancers": [
+      "260"
+    ],
+    "longhouse": [
+      "293"
+    ],
+    "long house": [
+      "293"
+    ],
+    "shack": [
+      "202"
+    ],
+    "swiss chalet": [
+      "171"
+    ],
+    "swiss ch let": [
+      "171"
+    ],
+    "tin hut": [
+      "229"
+    ],
+    "tool shed": [
+      "223"
+    ],
+    "esquire": [
+      "186"
+    ],
+    "viking": [
+      "231"
+    ],
+    "third nv scouts": [
+      "95",
+      "99"
+    ],
+    "thistledew": [
+      "a6"
+    ],
+    "tigh na brirarch": [
+      "137"
+    ],
+    "timberlein": [
+      "145"
+    ],
+    "times square": [
+      "283"
+    ],
+    "totem hut": [
+      "210"
+    ],
+    "totem inn": [
+      "170"
+    ],
+    "town hall": [
+      "209"
+    ],
+    "trails of hofman": [
+      "246"
+    ],
+    "trails of hoffman": [
+      "246"
+    ],
+    "try and find it": [
+      "167"
+    ],
+    "tweedies tipsy tavern": [
+      "319"
+    ],
+    "tweedys tavern": [
+      "319"
+    ],
+    "whistlers lodge": [
+      "319"
+    ],
+    "two mug inn": [
+      "212"
+    ],
+    "upper ganges road": [
+      "221"
+    ],
+    "valhalla": [
+      "b5"
+    ],
+    "vennskap": [
+      "180"
+    ],
+    "venture inn": [
+      "279"
+    ],
+    "wee nip inn": [
+      "281"
+    ],
+    "weir here": [
+      "a16"
+    ],
+    "zorg in the woods": [
+      "276"
+    ]
+  },
+  "no_number": [
+    {
+      "name": "A-Frame, Westlake",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Blackies Cabin",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Collins Cabin",
+      "id": null,
+      "tags": [
+        "aka",
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Bucaneers",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Chick-a-way",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Chicken Koop",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Circle 5",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Clarke Cabin",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Cypress Lodge",
+      "id": null,
+      "tags": [
+        "aka",
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Deacons Cabin",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Dead Inn",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Dun Work Inn",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Gremlins",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Green Door",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Guzzler Inn",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "H.A.T. Inn",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Hi View Lodge",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Hollyburn Lodge",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Last Resort",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "The Palisade",
+      "id": null,
+      "tags": [
+        "aka",
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Palisade",
+      "id": null,
+      "tags": [
+        "aka",
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Legionnaires Outpost",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td",
+        "uncertain"
+      ]
+    },
+    {
+      "name": "The Legionnaires",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td",
+        "uncertain"
+      ]
+    },
+    {
+      "name": "Little Bit Inn",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Malibu",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Millwood",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Musketeers",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "No-See-Um Lodge",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "On See Lodge",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Pack Em Inn",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Pair-A-Dice Inn",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Panabode",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Phffft",
+      "id": null,
+      "tags": [
+        "aka",
+        "no_num"
+      ]
+    },
+    {
+      "name": "Pender Street",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Pinetop",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Police Cabin",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Richmond Park",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Rock 'n Roll Inn",
+      "id": null,
+      "tags": [
+        "no_num"
+      ]
+    },
+    {
+      "name": "Romstad Cabin",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "The Romstad Hut",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Waterboard Cabin",
+      "id": null,
+      "tags": [
+        "aka",
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Roxburgh Creek",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Roy",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Wander Inn",
+      "id": null,
+      "tags": [
+        "aka",
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Scotts Inn",
+      "id": null,
+      "tags": [
+        "handwritten",
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Scotty Inn",
+      "id": null,
+      "tags": [
+        "aka",
+        "handwritten",
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Seven Up",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Shonk Hollow",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Sitzmark",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td",
+        "uncertain"
+      ]
+    },
+    {
+      "name": "Ski Shop",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Snowed Inn",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Sputnik",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td",
+        "uncertain"
+      ]
+    },
+    {
+      "name": "Sun Valley",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td",
+        "uncertain"
+      ]
+    },
+    {
+      "name": "Swastika",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "The Billies",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td",
+        "uncertain"
+      ]
+    },
+    {
+      "name": "The Inn",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td",
+        "uncertain"
+      ]
+    },
+    {
+      "name": "The Ram",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "Tin Hat",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "West Lake Lodge",
+      "id": null,
+      "tags": [
+        "no_num",
+        "td"
+      ]
+    },
+    {
+      "name": "White Spot",
+      "id": null,
+      "tags": [
+        "handwritten",
+        "no_num"
+      ]
+    }
+  ],
+  "no_known_name_1963_or_1995": [
+    "97",
+    "121",
+    "134",
+    "135",
+    "136",
+    "138",
+    "140",
+    "147",
+    "160",
+    "163",
+    "171",
+    "174",
+    "177",
+    "186",
+    "188",
+    "189",
+    "190",
+    "192",
+    "196",
+    "197",
+    "200",
+    "204",
+    "216",
+    "217",
+    "242",
+    "245",
+    "250",
+    "256",
+    "258",
+    "268",
+    "271",
+    "275",
+    "280",
+    "282",
+    "298",
+    "300",
+    "308"
+  ],
+  "unknown_number_names": [
+    "Bowlers",
+    "Bucaneers",
+    "Circle 5",
+    "Dead End",
+    "Devils Club",
+    "First West Vancouver (Scouts)",
+    "Four Aces",
+    "Guzzlers Inn",
+    "Kongsberg",
+    "Legionnaires Outpost",
+    "Llanyairwllowyloggerychwyhnd",
+    "Metsa Kodu",
+    "Millwood",
+    "Musketeers",
+    "No-See-Um Lodge",
+    "No Tresspassing",
+    "On See Lodge",
+    "Pack'em Inn",
+    "Pair-A-Dice Inn",
+    "Pine Top",
+    "The Ram",
+    "Richmond Park",
+    "Roy",
+    "Seven-Up",
+    "Shonk Hollow",
+    "Sitzmark",
+    "Smokehouse",
+    "Sputnik",
+    "Sun Valley",
+    "Swastika",
+    "Telaro",
+    "Tin Hat",
+    "Valhalla",
+    "Viking",
+    "Wander Inn",
+    "White Spot"
+  ],
+  "never_cabin_name": {
+    "vancouver ski club": "A ski club, not a cabin name. 1963 owners list: site 286 was 'Hollyburn Pacific Ski Club (merged with Vancouver Ski Club)'. Official cabin name of 286 is Burnabee Chalet; 283 is Times Square / City Lights. The club also had separate First Lake cabins (Visky Lodge, women's and men's dorms) that are not these site numbers.",
+    "pegasus": "Not in the cabin register. Site 272's official name is Nestin (T & D). The archive has one file named Cabin_272_Pegasus.",
+    "cadillac": "Cadillac is the 1963 owner of site 188, not a cabin name. 188 has no official name on the register."
+  },
+  "caption_mismatch": [
+    {
+      "id": "202",
+      "caption_name": "Old Style",
+      "register_name": "The Shack (T & D)",
+      "register_puts_name_at": "224 (Skol, formerly Old Style)",
+      "photos": 6,
+      "note": "Filenames Cabin_202_*_Old Style (1969–1983). Left on site 202; official label follows the register (The Shack)."
+    },
+    {
+      "id": "242",
+      "caption_name": "Habitat",
+      "register_name": "(no known name in 1963 or 1995)",
+      "register_puts_name_at": "244 (Habitat, formerly Sky Tavern)",
+      "photos": 1,
+      "note": "Only Cabin_242g_Habitat_2007 uses the name; other 242 photos are un-named. 1963 owner of 242 was Burfield."
+    },
+    {
+      "id": "234",
+      "caption_name": "Sky Tavern",
+      "register_name": "St. George's Drag'n Inn",
+      "register_puts_name_at": "244",
+      "photos": 1,
+      "note": "Cabin_234c_Sky Tavern_2007. 1983/1993 photos of 234 are St. George's Drag Inn."
+    },
+    {
+      "id": "160",
+      "caption_name": "Diddle Inn",
+      "register_name": "(no known name)",
+      "register_puts_name_at": "159",
+      "photos": 1,
+      "note": "Cabin_160b_Diddle_Inn_1993. 159 is the official Diddle Inn."
+    },
+    {
+      "id": "272",
+      "caption_name": "Pegasus",
+      "register_name": "Nestin (T & D)",
+      "register_puts_name_at": "272",
+      "photos": 1,
+      "note": "Pegasus is not on the register."
+    },
+    {
+      "id": "261",
+      "caption_name": "Devils Club",
+      "register_name": "Lazy Daze (T & D)",
+      "register_puts_name_at": "273? (Devil's Club, marked uncertain)",
+      "photos": 8,
+      "note": "All HHS photos of 261 are captioned Devils Club, c. 1936. Register is unsure (#273?) and lists 261 as Lazy Daze, T&D. 1963 owners: Eden – 261 (T&D), Eadie – 273 (T&D). Existing 261 tags are left in place; new OCR hits for Devil's Club are not promoted to 261."
+    },
+    {
+      "id": "b4",
+      "caption_name": "Skunk Hollow",
+      "register_name": "Hexagon",
+      "register_puts_name_at": "b13",
+      "photos": 1,
+      "note": "Freehold captions include both Cabin B4 Hexagon and Cabin B4 Skunk Hollow. Register puts Skunk Hollow at B/13."
+    },
+    {
+      "id": "286",
+      "caption_name": "Vancouver Ski Club",
+      "register_name": "Burnabee Chalet",
+      "register_puts_name_at": "286 (name); VSC is the 1963 club owner, not the cabin name",
+      "photos": 3,
+      "note": "Do not use Vancouver Ski Club as a filter alias."
+    },
+    {
+      "id": "283",
+      "caption_name": "Vancouver Ski Club",
+      "register_name": "Times Square / City Lights",
+      "register_puts_name_at": "283",
+      "photos": 1,
+      "note": "Do not use Vancouver Ski Club as a filter alias."
+    }
+  ],
+  "names_not_on_register": {
+    "228": "Three Cedars",
+    "177": "Lucky 7",
+    "178": "The House of Id",
+    "174": "3rd West Vancouver Scouts' Cabin",
+    "158": "Boy Scouts (Coast Region)",
+    "151": "Clary's Haven",
+    "north-plus-fours": "North Plus Fours",
+    "orphan-eight": "Orphan Eight"
+  }
+}
