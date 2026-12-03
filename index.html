@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0a0b0d">
 <title>Hollyburn Heritage Society</title>
 <link rel="preload" href="data/index.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/archive.css?v=7">
+<link rel="stylesheet" href="css/archive.css?v=8">
 </head>
 <body>
 <div id="vp" aria-label="Hollyburn archive of site images. Drag to move, pinch or scroll to zoom, tap a box to lift it out.">
@@ -40,6 +40,7 @@
     </details>
     <input type="search" id="q" placeholder="Keywords, titles, places" autocomplete="off" aria-label="Keyword search">
     <button type="button" id="clearf" class="q">clear</button>
+    <button type="button" id="sugtog" class="q" aria-pressed="false" title="Include OCR-suggested tags (unconfirmed) in filters">+ suggested</button>
     <button type="button" id="subbtn" class="q" hidden>submit <span id="subn">0</span></button>
     <button type="button" id="aboutbtn" class="q" aria-label="Contributing">?</button>
   </div>
@@ -102,6 +103,6 @@
   </div>
 </div>
 
-<script src="js/archive.js?v=7"></script>
+<script src="js/archive.js?v=8"></script>
 </body>
 </html>

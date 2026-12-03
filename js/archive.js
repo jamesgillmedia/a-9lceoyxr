@@ -642,6 +642,7 @@ function hay(x) {
   (x.k || []).forEach(id => { const k = kwMap[id]; bits.push(id); if (k) bits.push(k.label); });
   (x.v || []).forEach(id => { const v = visMap[id]; bits.push(id); if (v) bits.push(v.label); });
   const u = userIdx.get(x.id); if (u) bits.push(...u.labels);
+  if (sugOn) (x.s || []).forEach(t => bits.push(sugLabel(t)));
   const film = allFilms[x.f0];
   if (film) {
     bits.push(film.meta, film.slug);
@@ -655,7 +656,8 @@ function normQ(s) {
 }
 function match(x) {
   if (cabinFilter && !(x.c || []).includes(cabinFilter)
-      && !(userIdx.get(x.id) || { cabins: new Set() }).cabins.has(cabinFilter)) return false;
+      && !(userIdx.get(x.id) || { cabins: new Set() }).cabins.has(cabinFilter)
+      && !(sugOn && (x.s || []).includes('c:' + cabinFilter))) return false;
   if (!qFilter) return true;
   const h = normQ(hay(x)), q = normQ(qFilter);
   if (!q) return true;
@@ -670,6 +672,7 @@ function filterQS() {
   const p = new URLSearchParams();
   if (cabinFilter) p.set('cabin', cabinFilter);
   if (qFilter) p.set('q', qFilter);
+  if (sugOn) p.set('sug', '1');
   const s = p.toString();
   return s ? '?' + s : '';
 }
@@ -681,7 +684,7 @@ function readQuery() {
   const p = new URLSearchParams(location.search);
   cabinFilter = p.get('cabin') || '';
   qFilter = p.get('q') || '';
-  sugOn = false;
+  sugOn = p.get('sug') === '1';
   const qi = $('q'); if (qi && qi.value !== qFilter) qi.value = qFilter;
 }
 function setFilters(cabin, q, fromURL) {
@@ -750,6 +753,7 @@ function updateFilterUI() {
   }
   const clr = $('clearf');
   if (clr) clr.disabled = !(cabinFilter || qFilter);
+  $('sugtog').setAttribute('aria-pressed', String(sugOn));
   document.querySelectorAll('#cabinlist button').forEach(b => {
     b.setAttribute('aria-pressed', String((b.dataset.id || '') === cabinFilter));
   });
@@ -831,7 +835,10 @@ function buildChips() {
 }
 
 /* ---------- tags in the lifted view: confirmed · suggested (OCR) · yours, pending ---------- */
-function ensureSug() { return Promise.resolve(sugDet || (sugDet = {})); }
+function ensureSug() {
+  if (sugDet) return Promise.resolve(sugDet);
+  return sugLoading || (sugLoading = fetch('data/suggested.json').then(r => r.json()).then(j => (sugDet = j.items || {})).catch(() => (sugDet = {})));
+}
 fetch('data/additions.json').then(r => r.ok ? r.json() : null).then(j => {
   if (j) j.additions.forEach(a => { (credits[a.frame] = credits[a.frame] || []).push(a); });
 }).catch(() => {});
@@ -872,6 +879,14 @@ function renderTags() {
     row.appendChild(tg('vis', v ? v.label : id, 'in the photo'));
   });
   (credits[x.id] || []).filter(a => a.kind !== 'cabin').forEach(a => row.appendChild(tg('conf', a.label || a.id, 'added by ' + a.by + ' · ' + a.date)));
+  (x.s || []).forEach(t => {
+    const el = tg('sug', sugLabel(t), 'suggested'); el.title = 'Read from text in the photo by OCR. Not confirmed. Tap to outline where.';
+    el.onclick = () => ensureSug().then(det => {
+      const h = ((det[x.id] || []).find(z => z.t + ':' + z.id === t)); if (!h) return;
+      el.querySelector('.m').textContent = 'suggested · “' + h.text + '” · ' + Math.round(h.conf * 100) + '%'; showSbox(h.box);
+    });
+    row.appendChild(el);
+  });
   adds.filter(a => a.frame === x.id).forEach(a => {
     const el = tg('mine', a.label, a.status === 'sent' ? 'yours, sent' : 'yours, pending');
     const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', 'Remove');
@@ -950,6 +965,7 @@ $('subclose').onclick = () => { $('subsheet').hidden = true; };
 $('aboutbtn').onclick = () => { $('aboutsheet').hidden = false; };
 $('aboutclose').onclick = () => { $('aboutsheet').hidden = true; };
 ['subsheet', 'aboutsheet'].forEach(id => $(id).addEventListener('click', e => { if (e.target.id === id) $(id).hidden = true; }));
+$('sugtog').onclick = () => { sugOn = !sugOn; $('sugtog').setAttribute('aria-pressed', String(sugOn)); applyFilter(true); };
 rebuildUserIdx();
 
 /* ---------- boot ---------- */
