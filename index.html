@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0b0d">
+<title>Hollyburn archive</title>
+<link rel="preload" href="data/index.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/archive.css">
+</head>
+<body>
+<div id="vp" aria-label="Hollyburn archive of site images. Drag to move, pinch or scroll to zoom, tap a box to lift it out.">
+  <canvas id="cv"></canvas>
+</div>
+
+<header class="top">
+  <h1 class="brand">hollyburn&nbsp;archive</h1>
+  <p class="count" id="count"></p>
+  <nav class="modes" aria-label="Order">
+    <button type="button" data-mode="film" aria-pressed="true">by page</button>
+    <button type="button" data-mode="all" aria-pressed="false">continuous</button>
+  </nav>
+  <nav class="modes boxsw" aria-label="Boxes">
+    <button type="button" data-boxes="boxes" aria-pressed="true">boxes</button>
+    <button type="button" data-boxes="dim" aria-pressed="false">dim</button>
+    <button type="button" data-boxes="hide" aria-pressed="false">hide</button>
+  </nav>
+  <button type="button" class="filmsbtn" id="filmsbtn" aria-expanded="false">pages</button>
+</header>
+
+<aside class="films" id="films" hidden>
+  <ol id="filmlist"></ol>
+</aside>
+
+<div class="corner">
+  <button type="button" id="fit" class="q" aria-label="Whole field">whole field</button>
+  <span class="lvl" id="lvl" aria-hidden="true"></span>
+</div>
+
+<div id="lt" class="lt" hidden role="dialog" aria-modal="true" aria-label="Frame">
+  <div class="lt-bg" id="ltbg"></div>
+  <figure class="lt-fig" id="ltfig">
+    <span class="lt-tag" id="lttag"></span>
+    <div class="lt-box" id="ltbox"><img id="ltlo" alt=""><img id="lthi" alt=""></div>
+    <figcaption class="lt-cap">
+      <span class="lt-num" id="ltnum"></span>
+      <span class="lt-title"><button type="button" id="lttitle" title="Highlight this film's boxes"></button></span>
+      <span class="lt-tc" id="lttc"></span>
+    </figcaption>
+  </figure>
+  <button type="button" class="lt-nav prev" id="ltprev" aria-label="Previous frame">&#8249;</button>
+  <button type="button" class="lt-nav next" id="ltnext" aria-label="Next frame">&#8250;</button>
+  <button type="button" class="lt-x" id="ltx" aria-label="Back to the index">&#215;</button>
+</div>
+
+<script src="js/archive.js"></script>
+</body>
+</html>
